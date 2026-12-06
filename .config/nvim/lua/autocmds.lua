@@ -8,6 +8,16 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
+-- remove unwanted space
+vim.api.nvim_create_autocmd("BufWritePre", {
+  group = augroup,
+  callback = function()
+    local view = vim.fn.winsaveview()
+    vim.cmd([[silent! keeppatterns %s/\s\+$//e]])
+    vim.fn.winrestview(view)
+  end
+})
+
 -- replace tabs
 vim.api.nvim_create_autocmd("BufWrite", {
   group = augroup,
@@ -16,7 +26,7 @@ vim.api.nvim_create_autocmd("BufWrite", {
   end
 })
 
--- wrap, linebreak and spellcheck on markdown and text files
+-- wrap, linebreak and spellcheck on text files
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup,
   pattern = { "markdown", "text", "gitcommit" },
