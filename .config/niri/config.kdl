@@ -1,3 +1,11 @@
+// Include dms files
+include "dms/colors.kdl"
+include "dms/layout.kdl"
+include "dms/alttab.kdl"
+include "dms/outputs.kdl"
+include "dms/cursor.kdl"
+include "dms/binds.kdl"
+
 // https://yalter.github.io/niri/Configuration
 input {
   keyboard {
@@ -19,11 +27,9 @@ input {
 }
 
 binds {
+
   Mod+O { toggle-window-rule-opacity; }
   Mod+Shift+O { focus-monitor-next; }
-
-  // Discord mute
-  F8 repeat=false { spawn-sh "xdotool key F8"; }
 
   // Basic binds
   Mod+T repeat=false { spawn "kitty"; }
@@ -42,7 +48,7 @@ binds {
   Mod+BracketLeft  { consume-or-expel-window-left;  }
   Mod+BracketRight { consume-or-expel-window-right; }
 
-  // Move window focus
+  // Move focus
   Mod+Left  { focus-column-left;  }
   Mod+Down  { focus-window-or-workspace-down; }
   Mod+Up    { focus-window-or-workspace-up;   }
@@ -51,8 +57,10 @@ binds {
   Mod+Home  { focus-column-first; }
   Mod+End   { focus-column-last;  }
 
-  Mod+WheelScrollDown { focus-column-right; }
-  Mod+WheelScrollUp   { focus-column-left;  }
+  Mod+WheelScrollDown       { focus-window-or-workspace-down; }
+  Mod+WheelScrollUp         { focus-window-or-workspace-up;   }
+  Mod+Shift+WheelScrollDown { focus-column-right; }
+  Mod+Shift+WheelScrollUp   { focus-column-left;  }
 
   // Move column/window
   Mod+Ctrl+Left  { move-column-left;  }
@@ -63,8 +71,10 @@ binds {
   Mod+Ctrl+Home { move-column-to-first; }
   Mod+Ctrl+End  { move-column-to-last;  }
 
-  Mod+Ctrl+WheelScrollDown { move-column-right; }
-  Mod+Ctrl+WheelScrollUp   { move-column-left;  }
+  Mod+Ctrl+WheelScrollDown { move-window-down-or-to-workspace-down; }
+  Mod+Ctrl+WheelScrollUp   { move-window-up-or-to-workspace-up;     }
+  Mod+Shift+Ctrl+WheelScrollDown { move-column-right; }
+  Mod+Shift+Ctrl+WheelScrollUp   { move-column-left;  }
 
   // Switch workspaces
   Mod+1 { focus-workspace 1; }
@@ -77,7 +87,7 @@ binds {
   Mod+8 { focus-workspace 8; }
   Mod+9 { focus-workspace 9; }
 
-  // Move active window to a workspace
+  // Move window to workspace
   Mod+Shift+1 { move-window-to-workspace 1; }
   Mod+Shift+2 { move-window-to-workspace 2; }
   Mod+Shift+3 { move-window-to-workspace 3; }
@@ -88,38 +98,35 @@ binds {
   Mod+Shift+8 { move-window-to-workspace 8; }
   Mod+Shift+9 { move-window-to-workspace 9; }
 
+  // Maximize
+  Mod+F       { maximize-column;   }
+  Mod+Shift+F { fullscreen-window; }
+  Mod+Ctrl+F  { expand-column-to-available-width; }
 
-  // Switch preset
-  Mod+R { switch-preset-column-width; }
+  // Resize
+  Mod+R       { switch-preset-column-width;  }
   Mod+Shift+R { switch-preset-window-height; }
 
-  // Maximize
-  Mod+F { maximize-column; }
-  Mod+Shift+F { fullscreen-window; }
-
-  Mod+Ctrl+F { expand-column-to-available-width; }
-
-  Mod+Minus { set-column-width "-10%"; }
-  Mod+Equal { set-column-width "+10%"; }
-
-  // Finer height adjustments when in column with other windows.
+  Mod+Minus       { set-column-width  "-10%"; }
+  Mod+Equal       { set-column-width  "+10%"; }
   Mod+Shift+Minus { set-window-height "-10%"; }
   Mod+Shift+Equal { set-window-height "+10%"; }
 
   // Float
-  Mod+N { toggle-window-floating; }
+  Mod+N       { toggle-window-floating; }
   Mod+Shift+N { switch-focus-between-floating-and-tiling; }
 
   // Screenshot
   Print      { screenshot; }
-  Ctrl+Print { screenshot-screen; }
   Alt+Print  { screenshot-window; }
+  Ctrl+Print { screenshot-screen; }
 
   // Audio
   XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"; }
   XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"; }
-  XF86AudioMute    allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@   toggle"; }
-  XF86AudioMicMute allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+  XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@   toggle"; }
+  XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+   F8                  allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
   // Media player
   XF86AudioPlay allow-when-locked=true { spawn-sh "playerctl play-pause"; }
@@ -165,11 +172,16 @@ screenshot-path null
 
 animations { slowdown 0.5; }
 
-// Include dms files
-include "dms/colors.kdl"
-include "dms/layout.kdl"
-include "dms/alttab.kdl"
-include "dms/outputs.kdl"
-include "dms/cursor.kdl"
+window-rule {
+  geometry-corner-radius 0
+  clip-to-geometry true
+  tiled-state true
+  draw-border-with-background false
+}
+
+layer-rule {
+  match namespace="^quickshell$"
+  place-within-backdrop true
+}
+
 include "dms/windowrules.kdl"
-include "dms/binds.kdl"
