@@ -1,0 +1,26 @@
+/* Header gradient transition */
+.JAqFwQzhVsvnypqQ62UZ:after {
+  background-image: none !important
+}
+
+/* Header individual color */
+.main-topBar-overlay,
+.main-topBar-background,
+.main-entityHeader-containerNormal > .A0hGajCN2_Y1J_AjxSJh, /* No bg img playlist */
+.main-entityHeader-containerNormal > .N6W22Ky7W6I93tr3vrqE  /* Liked Songs */ {
+  background: var(--spice-main) !important
+}
+.gVnBhXqYYmv_ZqSKLEwS {
+  --text-subdued: var(--spice-subtext) !important
+}
+
+/* Track list upper gradient */
+.T2XRKvkWneSSMSOCEo40,
+.rRzDzkFoPB1jsHaUjsDT {
+  display: none
+}
+
+/* Lyrics black borders */
+.BKBhMtk7_HSsKiFLJtC_ {
+  outline: none
+}

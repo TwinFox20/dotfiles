@@ -1,0 +1,5 @@
+[config]
+
+[templates.spicetify]
+input_path = '~/.config/matugen/templates/spicetify/color.ini'
+output_path = '~/.config/spicetify/Themes/matugen/color.ini'
